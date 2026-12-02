@@ -1,0 +1,60 @@
+# Calendrier de 1962
+
+Quel jour l'Église célèbre-t-elle selon le **Missel romain de 1962** ? Ce dépôt répond pour le calendrier universel.
+
+Pour le Missel actuel, voir `calendrier-romain`.
+
+## Ce qu'on y trouve
+
+- **10 ans** : de 2026 à 2035.
+- Pour chaque jour : le nom latin, la classe, la couleur, le temps, les commémoraisons, le Gloria et le Credo.
+
+Il n'y a aucun texte de messe ni de prière, ni de fête propre à un pays ou à un diocèse. Les noms sont en latin pour l'instant.
+
+## Utiliser les données
+
+Rien à installer : un fichier par année, dans `donnees/`.
+
+```json
+// donnees/2026.json
+"2026-12-25": {
+  "nom": "In Nativitate Domini",
+  "classe": 1,
+  "genre": "fête",
+  "couleur": "blanc",
+  "temps": "Noël",
+  "semaine": 0,
+  "commemoraisons": [],
+  "messe": { "gloria": true, "credo": true }
+}
+```
+
+`messe` vaut `null` le Vendredi saint. `semaine` vaut 0 quand elle n'a pas de sens.
+
+## Utiliser le moteur
+
+Il faut Node 24.
+
+```sh
+pnpm install
+pnpm test
+pnpm generer
+```
+
+```ts
+import { jour } from "./src/index.ts";
+
+jour("2026-12-25");
+```
+
+## D'où viennent les données
+
+- `ordo.json` (nom, classe, couleur, commémoraisons) est lu sur [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium), rubriques de 1960.
+- Le temps, la semaine, le Gloria et le Credo sont calculés dans `src/rubriques.ts`.
+- Une première version de ce travail suivait l'Ordo de la FSSPX (La Porte Latine). Elle a servi à vérifier celle-ci jour par jour. Les données publiées ici n'en viennent pas.
+
+Ce n'est pas une publication officielle de l'Église.
+
+## Licence
+
+MIT. Celle de Divinum Officium est dans `LICENCES-TIERS.md`.

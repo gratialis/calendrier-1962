@@ -1,0 +1,19 @@
+{
+  "name": "calendrier-1962",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Le calendrier liturgique universel du Missel romain de 1962",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "generer": "node scripts/generer.ts",
+    "ordo": "node scripts/ordo.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "typescript": "^5.9.3"
+  }
+}
