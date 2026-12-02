@@ -2,8 +2,6 @@
 
 Quel jour l'Église célèbre-t-elle selon le **Missel romain de 1962** ? Ce dépôt répond pour le calendrier universel.
 
-Pour le Missel actuel, voir `calendrier-romain`.
-
 ## Ce qu'on y trouve
 
 - **10 ans** : de 2026 à 2035.
