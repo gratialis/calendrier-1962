@@ -1,17 +1,19 @@
 // Le calendrier universel du Missel de 1962, d'après l'Ordo figé dans ordo.json.
 import ordo from "../ordo.json" with { type: "json" };
+import { estApresEpiphanie, nomFrancais, REPORTE } from "./noms.ts";
 import { genre, messe, temps } from "./rubriques.ts";
 
 export interface Jour {
-  /** Nom latin, tel que Divinum Officium l'écrit. */
   nom: string;
+  /** Nom latin, tel que Divinum Officium l'écrit. */
+  latin: string;
   classe: 1 | 2 | 3 | 4;
   genre: "dimanche" | "fête" | "férie" | "vigile" | "octave";
   couleur: string;
   temps: string;
   /** Semaine dans le temps liturgique ; 0 quand elle n'a pas de sens. */
   semaine: number;
-  commemoraisons: string[];
+  commemoraisons: { nom: string; latin: string }[];
   /** null le Vendredi saint, qui n'a pas de messe. */
   messe: { gloria: boolean; credo: boolean } | null;
 }
@@ -43,23 +45,25 @@ const JOURS = ordo.jours as unknown as Record<string, [string, 1 | 2 | 3 | 4, st
 export function jour(iso: string): Jour | null {
   const trouve = JOURS[iso];
   if (!trouve) return null;
-  const [nom, classe, couleur, commemoraisons] = trouve;
+  const [latin, classe, couleur, commemoraisons] = trouve;
   const [a = NaN, m = NaN, j = NaN] = iso.split("-").map(Number);
   const [codeTemps, semaine] = temps(a, m, j);
-  const bits = messe(iso, nom, classe, codeTemps);
+  const bits = messe(iso, latin, classe, codeTemps);
   const lu = (table: Record<string, string>, cle: string) => {
     const valeur = table[cle];
     if (!valeur) throw new Error(`Ordo illisible le ${iso} : « ${cle} »`);
     return valeur;
   };
+  const reporte = codeTemps === "U" && estApresEpiphanie(latin);
   return {
-    nom,
+    nom: nomFrancais(latin) + (reporte ? REPORTE : ""),
+    latin,
     classe,
-    genre: GENRES[genre(nom)],
+    genre: GENRES[genre(latin)],
     couleur: lu(COULEURS, couleur),
     temps: lu(TEMPS, codeTemps),
     semaine,
-    commemoraisons,
+    commemoraisons: commemoraisons.map((c) => ({ nom: nomFrancais(c), latin: c })),
     messe: bits < 0 ? null : { gloria: (bits & 1) === 1, credo: (bits & 2) === 2 },
   };
 }

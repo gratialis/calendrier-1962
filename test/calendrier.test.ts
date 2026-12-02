@@ -6,7 +6,8 @@ const lire = (iso: string) => jour(iso) ?? assert.fail(iso);
 
 test("un jour : nom, classe, genre, couleur, temps, commémoraisons, messe", () => {
   assert.deepEqual(lire("2026-12-25"), {
-    nom: "In Nativitate Domini",
+    nom: "Nativité du Seigneur",
+    latin: "In Nativitate Domini",
     classe: 1,
     genre: "fête",
     couleur: "blanc",
@@ -18,13 +19,13 @@ test("un jour : nom, classe, genre, couleur, temps, commémoraisons, messe", () 
 });
 
 test("la Septuagésime passe avant le dimanche après l'Épiphanie", () => {
-  assert.match(lire("2026-02-01").nom, /Septuagesima/);
+  assert.match(lire("2026-02-01").nom, /Septuagésime/);
   assert.equal(lire("2026-02-01").couleur, "violet");
   assert.equal(lire("2026-02-01").messe?.gloria, false);
 });
 
 test("l'Annonciation tombée en Semaine sainte est transférée (5 avril 2027)", () => {
-  assert.match(lire("2027-04-05").nom, /Annuntiatione/);
+  assert.match(lire("2027-04-05").nom, /^Annonciation/);
   assert.equal(lire("2027-04-05").classe, 1);
 });
 
@@ -47,7 +48,7 @@ test("les temps et leurs semaines", () => {
 });
 
 test("plusieurs commémoraisons le même jour (4 mars 2026)", () => {
-  assert.equal(lire("2026-03-04").commemoraisons.length, 2);
+  assert.equal(lire("2026-03-04").commemoraisons.map((c) => c.nom).join(" ; "), "Saint Casimir, confesseur ; Saint Lucius Ier, pape et martyr");
 });
 
 test("le Vendredi saint n'a pas de messe", () => {
@@ -58,4 +59,30 @@ test("chaque jour de 2026 à 2035 se lit, sans trou ; null en dehors", () => {
   assert.equal(DATES.length, 3652);
   for (const iso of DATES) assert.ok(jour(iso), iso);
   assert.equal(jour("2036-01-01"), null);
+});
+
+test("le nom français dit le vrai jour de la semaine et la vraie semaine", () => {
+  const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+  for (const iso of DATES) {
+    const { nom, semaine, temps, genre } = lire(iso);
+    const vrai = jours[new Date(`${iso}T12:00:00Z`).getUTCDay()];
+    const dit = jours.find((j) => nom.startsWith(`${j} `));
+    if (dit) assert.equal(dit, vrai, `${iso} ${nom}`);
+    if (/^\d+(er|e) (et dernier )?dimanche/.test(nom)) assert.equal(vrai, "Dimanche", `${iso} ${nom}`);
+    const n = /de la (\d+)\S* semaine (de l’Avent|de Carême|après l’octave de Pâques)/.exec(nom);
+    if (n) assert.equal(Number(n[1]), semaine, `${iso} ${nom} (${temps}, ${genre})`);
+  }
+});
+
+test("un dimanche après l'Épiphanie célébré en novembre est dit reporté, et lui seul", () => {
+  assert.equal(lire("2026-11-08").nom, "5e dimanche après l’Épiphanie (reporté)");
+  for (const iso of DATES) {
+    const { nom } = lire(iso);
+    if (/après l’Épiphanie/.test(nom)) assert.equal(nom.endsWith(" (reporté)"), Number(iso.slice(5, 7)) >= 10, `${iso} ${nom}`);
+  }
+});
+
+test("la semaine du dernier dimanche après la Pentecôte est la dernière", () => {
+  assert.equal(lire("2026-11-22").nom, "24e et dernier dimanche après la Pentecôte");
+  assert.equal(lire("2026-11-27").nom, "Vendredi de la 24e et dernière semaine après la Pentecôte");
 });
