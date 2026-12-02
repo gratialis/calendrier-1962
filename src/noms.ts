@@ -69,7 +69,11 @@ const temps = (latin: string) => TEMPS.find(([motif]) => motif.test(latin))?.[1]
 
 function parRegle(nom: string): string | undefined {
   const date = /^Die (\w+) Januarii$/.exec(nom);
-  if (date?.[1]) return `${DATES.indexOf(date[1].toLowerCase()) + 1} janvier`;
+  if (date?.[1]) {
+    // Temps de Noël jusqu'au 5 janvier, de l'Épiphanie du 6 au 13 (rubriques de 1960, n. 72).
+    const n = DATES.indexOf(date[1].toLowerCase()) + 1;
+    return `${n} janvier, temps de ${n < 6 ? "Noël" : "l’Épiphanie"}`;
+  }
   const octave = /^Diei ([IV]+) infra Octavam Nativitatis$/.exec(nom);
   if (octave?.[1]) return `${majuscule(ordinal(nombre(octave[1]), "premier"))} jour dans l’octave de la Nativité`;
   const dimanche = /^Dominica ([IVX]+) (.+)$/.exec(nom);
