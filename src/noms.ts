@@ -13,7 +13,12 @@ const JOURS: Record<string, string> = {
 };
 const DATES = ["prima", "secunda", "tertia", "quarta", "quinta", "sexta", "septima", "octava", "nona", "decima", "undecima", "duodecima"];
 const CHIFFRES: Record<string, number> = { I: 1, V: 5, X: 10 };
-/** Ce que compte une semaine ou un dimanche : « 2e semaine … », « 2e dimanche … ». */
+const ORDINAUX = [
+  "deuxième", "troisième", "quatrième", "cinquième", "sixième", "septième", "huitième", "neuvième", "dixième",
+  "onzième", "douzième", "treizième", "quatorzième", "quinzième", "seizième", "dix-septième", "dix-huitième",
+  "dix-neuvième", "vingtième", "vingt et unième", "vingt-deuxième", "vingt-troisième", "vingt-quatrième",
+];
+/** Ce que compte une semaine ou un dimanche : « deuxième semaine … », « Deuxième dimanche … ». */
 const TEMPS: [RegExp, string][] = [
   [/^Adventus$/, "de l’Avent"],
   [/^in Quadr(agesima)?$/, "de Carême"],
@@ -50,6 +55,15 @@ function nombre(romain: string): number {
   return valeurs.reduce((n, v, i) => (v < (valeurs[i + 1] ?? 0) ? n - v : n + v), 0);
 }
 
+/** « deuxième » ; le premier rang se donne au genre voulu. */
+function ordinal(n: number, premier: string): string {
+  const mot = n === 1 ? premier : ORDINAUX[n - 2];
+  if (!mot) throw new Error(`Rang ${n} inconnu`);
+  return mot;
+}
+
+const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 /** « de l’Avent », « de Carême »… */
 const temps = (latin: string) => TEMPS.find(([motif]) => motif.test(latin))?.[1];
 
@@ -57,12 +71,11 @@ function parRegle(nom: string): string | undefined {
   const date = /^Die (\w+) Januarii$/.exec(nom);
   if (date?.[1]) return `${DATES.indexOf(date[1].toLowerCase()) + 1} janvier`;
   const octave = /^Diei ([IV]+) infra Octavam Nativitatis$/.exec(nom);
-  if (octave?.[1]) return `${nombre(octave[1])}e jour dans l’octave de la Nativité`;
+  if (octave?.[1]) return `${majuscule(ordinal(nombre(octave[1]), "premier"))} jour dans l’octave de la Nativité`;
   const dimanche = /^Dominica ([IVX]+) (.+)$/.exec(nom);
   if (dimanche?.[1] && dimanche[2]) {
-    const n = nombre(dimanche[1]);
     const quand = temps(dimanche[2]);
-    return quand && `${n === 1 ? "1er" : `${n}e`} dimanche ${quand}`;
+    return quand && `${majuscule(ordinal(nombre(dimanche[1]), "premier"))} dimanche ${quand}`;
   }
   const ferie = /^(?:(?:Feria|Die) (\w+)|Sabbato) (.+)$/.exec(nom);
   const reste = ferie?.[2];
@@ -77,7 +90,7 @@ function parRegle(nom: string): string | undefined {
   const n = nombre(semaine[1]);
   const quand = temps(semaine[2]);
   // La semaine du « 24e et dernier dimanche » est toujours la dernière, même quand l'année en compte plus.
-  const rang = n === 1 ? "1re" : n === 24 ? "24e et dernière" : `${n}e`;
+  const rang = ordinal(n, "première") + (n === 24 ? " et dernière" : "");
   return quand && `${jour} de la ${rang} semaine ${quand}`;
 }
 

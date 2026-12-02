@@ -61,6 +61,8 @@ test("chaque jour de 2026 à 2035 se lit, sans trou ; null en dehors", () => {
   assert.equal(jour("2036-01-01"), null);
 });
 
+const RANGS = ["", "première", "deuxième", "troisième", "quatrième", "cinquième"];
+
 test("le nom français dit le vrai jour de la semaine et la vraie semaine", () => {
   const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
   for (const iso of DATES) {
@@ -68,14 +70,14 @@ test("le nom français dit le vrai jour de la semaine et la vraie semaine", () =
     const vrai = jours[new Date(`${iso}T12:00:00Z`).getUTCDay()];
     const dit = jours.find((j) => nom.startsWith(`${j} `));
     if (dit) assert.equal(dit, vrai, `${iso} ${nom}`);
-    if (/^\d+(er|e) (et dernier )?dimanche/.test(nom)) assert.equal(vrai, "Dimanche", `${iso} ${nom}`);
-    const n = /de la (\d+)\S* semaine (de l’Avent|de Carême|après l’octave de Pâques)/.exec(nom);
-    if (n) assert.equal(Number(n[1]), semaine, `${iso} ${nom} (${temps}, ${genre})`);
+    if (/ dimanche /.test(nom)) assert.equal(vrai, "Dimanche", `${iso} ${nom}`);
+    const n = /de la (\S+) semaine (de l’Avent|de Carême|après l’octave de Pâques)/.exec(nom);
+    if (n) assert.equal(RANGS.indexOf(n[1] ?? ""), semaine, `${iso} ${nom} (${temps}, ${genre})`);
   }
 });
 
 test("un dimanche après l'Épiphanie célébré en novembre est dit reporté, et lui seul", () => {
-  assert.equal(lire("2026-11-08").nom, "5e dimanche après l’Épiphanie (reporté)");
+  assert.equal(lire("2026-11-08").nom, "Cinquième dimanche après l’Épiphanie (reporté)");
   for (const iso of DATES) {
     const { nom } = lire(iso);
     if (/après l’Épiphanie/.test(nom)) assert.equal(nom.endsWith(" (reporté)"), Number(iso.slice(5, 7)) >= 10, `${iso} ${nom}`);
@@ -83,6 +85,6 @@ test("un dimanche après l'Épiphanie célébré en novembre est dit reporté, e
 });
 
 test("la semaine du dernier dimanche après la Pentecôte est la dernière", () => {
-  assert.equal(lire("2026-11-22").nom, "24e et dernier dimanche après la Pentecôte");
-  assert.equal(lire("2026-11-27").nom, "Vendredi de la 24e et dernière semaine après la Pentecôte");
+  assert.equal(lire("2026-11-22").nom, "Vingt-quatrième et dernier dimanche après la Pentecôte");
+  assert.equal(lire("2026-11-27").nom, "Vendredi de la vingt-quatrième et dernière semaine après la Pentecôte");
 });
