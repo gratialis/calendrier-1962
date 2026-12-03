@@ -2,15 +2,16 @@
 // Source : Divinum Officium (DivinumOfficium/divinum-officium, licence MIT), rubriques de 1960.
 // - la page calendrier, un appel par mois : Célébration retenue, classe et couleur ;
 // - les Laudes de chaque jour : toutes les Commémoraisons, que la page calendrier tronque à une seule.
-// Usage : pnpm ordo [--de 2026] [--a 2035] [--base https://…]
-// Environ 3 800 pages pour dix ans : préférer une instance locale de Divinum Officium (--base).
+// Usage : pnpm ordo --base http://localhost:8080 [--de 2026] [--a 2035]
+// Environ 3 800 pages pour dix ans : il faut sa propre instance de Divinum Officium (le site public refuse les robots).
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
 const { values } = parseArgs({ options: { de: { type: "string" }, a: { type: "string" }, base: { type: "string" } } });
 const de = Number(values.de ?? 2026);
 const a = Number(values.a ?? 2035);
-const base = values.base ?? "https://www.divinumofficium.com";
+const base = values.base;
+if (!base) throw new Error("Donner l'adresse d'une instance de Divinum Officium : --base http://localhost:8080");
 const VERSION = "version=Rubrics%201960%20-%201960";
 const APPELS_SIMULTANES = 6;
 

@@ -49,6 +49,7 @@ jour("2026-12-25");
 ## D'où viennent les données
 
 - `ordo.json` (nom, classe, couleur, commémoraisons) est lu sur [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium), rubriques de 1960.
+- Pour relire l'ordo, il faut sa propre instance de Divinum Officium : `pnpm ordo --base http://localhost:8080`.
 - Les noms français sont traduits de ces noms latins : un dictionnaire pour les saints et les fêtes (`noms-fr.json`), des règles pour les dimanches et les jours de semaine (`src/noms.ts`). Ils n'ont pas encore été relus par quelqu'un qui connaît bien ce missel : les corrections sont bienvenues.
 - Le temps, la semaine, le Gloria et le Credo sont calculés dans `src/rubriques.ts`.
 - Une première version de ce travail suivait l'Ordo de la FSSPX (La Porte Latine). Elle a servi à vérifier celle-ci jour par jour. Les données publiées ici n'en viennent pas.
