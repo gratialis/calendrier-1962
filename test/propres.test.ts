@@ -51,6 +51,11 @@ test("le Carême et les Quatre-Temps l'emportent sur une fête de IIIe classe ; 
   assert.equal(dire("2026-12-09", "meaux"), "Sainte Fare, vierge · 3 · blanc · [Mercredi de la deuxième semaine de l’Avent]");
 });
 
+test("deux saints de même nom ne se confondent pas : Guillaume de Paris le 6 avril, Guillaume de Verceil le 25 juin", () => {
+  assert.equal(lire("2027-04-06", "versailles").nom, "Saint Guillaume de Paris, abbé");
+  assert.equal(lire("2026-06-25", "versailles").nom, "Saint Guillaume, abbé");
+});
+
 test("une Commémoraison propre : avant les universelles, après le saint que le Carême empêche, jamais un dimanche", () => {
   assert.match(dire("2026-02-03", "nimes"), /\[Bienheureux Réginald de Saint-Gilles, confesseur ; Saint Blaise/);
   assert.match(dire("2035-02-09", "versailles"), /\[Saint Cyrille d’Alexandrie, [^;]* ; Saint Ansbert/);
