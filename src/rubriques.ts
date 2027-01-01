@@ -3,7 +3,7 @@
 const JOUR = 86400000;
 
 /** Dimanche de Pâques (comput grégorien), en millisecondes UTC. */
-function paques(a: number): number {
+export function paques(a: number): number {
   const b = a % 19, c = Math.floor(a / 100), d = a % 100;
   const e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25), h = Math.floor((c - g + 1) / 3);
   const i = (19 * b + c - e - h + 15) % 30, k = Math.floor(d / 4), l = d % 4;
@@ -82,8 +82,6 @@ export function messe(date: string, cle: string, classe: number, codeTemps: stri
   if (cle === CLE.defunts) return 0;
   // Messe du soir du Jeudi saint et Vigile pascale : Gloria, sans Credo.
   if (cle === CLE.jeudiSaint || cle === CLE.samediSaint) return 1;
-  // Lundi et mardi des Rogations : la messe des Rogations, en violet, sans Gloria ni Credo.
-  if (cle.endsWith("in Rogationibus")) return 0;
   const g = genre(cle);
   // Sainte Marie le samedi : une férie, mais une messe de la Vierge, avec Gloria.
   // Vigiles et féries : Gloria au temps de Noël et au temps pascal seuls (vigiles de l'Ascension

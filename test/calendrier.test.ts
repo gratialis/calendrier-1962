@@ -1,5 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import ordo from "../ordo.json" with { type: "json" };
+import type { JourLatin } from "../scripts/ecarts.ts";
+import { corriger } from "../scripts/ecarts.ts";
 import { DATES, jour } from "../src/index.ts";
 
 const lire = (iso: string) => jour(iso) ?? assert.fail(iso);
@@ -87,4 +90,32 @@ test("un dimanche après l'Épiphanie célébré en novembre est dit reporté, e
 test("la semaine du dernier dimanche après la Pentecôte est la dernière", () => {
   assert.equal(lire("2026-11-22").nom, "Vingt-quatrième et dernier dimanche après la Pentecôte");
   assert.equal(lire("2026-11-27").nom, "Vendredi de la vingt-quatrième et dernière semaine après la Pentecôte");
+});
+
+test("un jour de Ire classe n'a pas la commémoraison d'un saint (Annonciation reportée au 5 avril)", () => {
+  assert.deepEqual(lire("2027-04-05").commemoraisons, []);
+  assert.deepEqual(lire("2032-04-05").commemoraisons, []);
+  // Une férie de Carême, privilégiée, y reste.
+  assert.equal(lire("2026-03-19").commemoraisons.length, 1);
+});
+
+test("les Litanies majeures, le 25 avril, avant les autres commémoraisons", () => {
+  const noms = (iso: string) => lire(iso).commemoraisons.map((c) => c.nom);
+  assert.deepEqual(noms("2026-04-25"), ["Litanies majeures"]);
+  assert.deepEqual(noms("2030-04-25"), ["Litanies majeures"]); // jeudi de Pâques
+  assert.deepEqual(noms("2027-04-25"), ["Litanies majeures", "Saint Marc, évangéliste"]); // dimanche
+  // Pâques le 25 avril 2038 : reportées au mardi.
+  assert.deepEqual(corriger("2038-04-25", ["Dominica Resurrectionis", 1, "albus", []])[3], []);
+  assert.deepEqual(corriger("2038-04-27", ["Die III infra octavam Paschæ", 1, "albus", []])[3], ["Litaniæ majores"]);
+});
+
+test("lundi et mardi des Rogations : la férie pascale, en blanc, avec Gloria et sans Credo", () => {
+  for (const iso of ["2027-05-03", "2028-05-22", "2028-05-23"]) {
+    assert.equal(lire(iso).couleur, "blanc", iso);
+    assert.deepEqual(lire(iso).messe, { gloria: true, credo: false }, iso);
+  }
+});
+
+test("l'ordo figé contient déjà les corrections de ecarts.ts", () => {
+  for (const [iso, j] of Object.entries(ordo.jours as unknown as Record<string, JourLatin>)) assert.deepEqual(corriger(iso, j), j, iso);
 });

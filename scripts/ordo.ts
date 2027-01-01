@@ -6,6 +6,7 @@
 // Environ 3 800 pages pour dix ans : il faut sa propre instance de Divinum Officium (le site public refuse les robots).
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
+import { corriger } from "./ecarts.ts";
 
 const { values } = parseArgs({ options: { de: { type: "string" }, a: { type: "string" }, base: { type: "string" } } });
 const de = Number(values.de ?? 2026);
@@ -108,7 +109,13 @@ const sortie = {
   source: "Divinum Officium (DivinumOfficium/divinum-officium, licence MIT), rubriques de 1960",
   extrait: new Date().toISOString().slice(0, 10),
   // Date → [Célébration, classe, couleur, [Commémoraisons]], en noms latins.
-  jours: Object.fromEntries(dates.map((iso) => [iso, [...(jours.get(iso) ?? []), comms.get(iso) ?? []]])),
+  jours: Object.fromEntries(
+    dates.map((iso) => {
+      const jour = jours.get(iso);
+      if (!jour) throw new Error(`Jour manquant : ${iso}`);
+      return [iso, corriger(iso, [...jour, comms.get(iso) ?? []])];
+    }),
+  ),
 };
 const lignes = Object.entries(sortie.jours).map(([iso, jour]) => `  ${JSON.stringify(iso)}: ${JSON.stringify(jour)}`);
 writeFileSync(
