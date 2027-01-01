@@ -1,11 +1,18 @@
-// Écrit donnees/<année>.json depuis l'Ordo. Usage : pnpm generer
+// Écrit donnees/<année>.json depuis l'Ordo, et donnees/<diocèse>/<année>.json. Usage : pnpm generer
 import { mkdirSync, writeFileSync } from "node:fs";
-import { DATES, jour } from "../src/index.ts";
+import type { Diocese, Jour } from "../src/index.ts";
+import { DATES, jour, jourDuDiocese, PROPRES } from "../src/index.ts";
 
-mkdirSync(new URL("../donnees/", import.meta.url), { recursive: true });
 const parAnnee = Map.groupBy(DATES, (iso) => iso.slice(0, 4));
-for (const [annee, dates] of parAnnee) {
-  const lignes = dates.map((iso) => `${JSON.stringify(iso)}: ${JSON.stringify(jour(iso))}`);
-  writeFileSync(new URL(`../donnees/${annee}.json`, import.meta.url), `{\n${lignes.join(",\n")}\n}\n`);
+
+function ecrire(dossier: string, lire: (iso: string) => Jour | null) {
+  mkdirSync(new URL(`../donnees/${dossier}`, import.meta.url), { recursive: true });
+  for (const [annee, dates] of parAnnee) {
+    const lignes = dates.map((iso) => `${JSON.stringify(iso)}: ${JSON.stringify(lire(iso))}`);
+    writeFileSync(new URL(`../donnees/${dossier}${annee}.json`, import.meta.url), `{\n${lignes.join(",\n")}\n}\n`);
+  }
 }
-console.log(`donnees : ${[...parAnnee.keys()].join(", ")}`);
+
+ecrire("", jour);
+for (const diocese of Object.keys(PROPRES) as Diocese[]) ecrire(`${diocese}/`, (iso) => jourDuDiocese(iso, diocese));
+console.log(`donnees : ${[...parAnnee.keys()].join(", ")}, calendrier universel et ${Object.keys(PROPRES).join(", ")}`);

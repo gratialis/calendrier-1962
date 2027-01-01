@@ -1,0 +1,31 @@
+{
+  "titre": "Diocèse de Nîmes",
+  "source": "Officia propria Diœcesis Nemausensis, calendrier approuvé le 4 janvier 1963",
+  "lien": "https://archive.org/details/propre-de-nimes-1963-breviaire-pars-prior",
+  "jours": {
+    "01-04": {"fete": {"latin": "S. Ferreoli Episcopi et Confessoris", "nom": "Saint Ferréol, évêque et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": []},
+    "01-15": {"fete": {"latin": "S. Petri de Castro Novo Martyris", "nom": "Saint Pierre de Castelnau, martyr", "classe": 3, "couleur": "rouge", "commun": "martyr"}, "commemoraisons": ["S. Pauli Primi Eremitæ et Confessoris", "S. Mauri Abbatis"]},
+    "02-03": {"commemoraisons": [{"latin": "B. Reginaldi a S. Ægidio Confessoris", "nom": "Bienheureux Réginald de Saint-Gilles, confesseur"}, "S. Blasii Episcopi et Martyris"]},
+    "03-05": {"commemoraisons": [{"latin": "S. Pontii Abbatis", "nom": "Saint Pons, abbé"}]},
+    "03-27": {"commemoraisons": [{"latin": "S. Romuli Abbatis", "nom": "Saint Romule, abbé"}]},
+    "04-14": {"commemoraisons": [{"latin": "S. Benedicti de Ponte Confessoris", "nom": "Saint Bénézet, confesseur"}, "Ss. Tiburtii, Valeriani, et Maximi Martyrum"]},
+    "04-19": {"commemoraisons": [{"latin": "S. Gerii seu Gerardi Confessoris", "nom": "Saint Géri, ou Gérard, confesseur"}]},
+    "05-20": {"commemoraisons": [{"latin": "S. Baudilii Martyris", "nom": "Saint Baudile, martyr"}]},
+    "05-30": {"fete": {"latin": "S. Joannæ de Arc Virginis", "nom": "Sainte Jeanne d’Arc, vierge, patronne secondaire de la France", "classe": 2, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": ["S. Felicis I Papæ et Martyris"]},
+    "06-16": {"commemoraisons": [{"latin": "S. Francisci Regis Confessoris", "nom": "Saint François Régis, confesseur"}]},
+    "07-02": {"commemoraisons": [{"latin": "S. Petri a Luxemburgo Confessoris", "nom": "Saint Pierre de Luxembourg, confesseur"}]},
+    "07-09": {"commemoraisons": [{"latin": "S. Honesti Confessoris", "nom": "Saint Honest, confesseur"}]},
+    "08-16": {"commemoraisons": [{"latin": "S. Rochi Confessoris", "nom": "Saint Roch, confesseur"}]},
+    "08-27": {"fete": {"latin": "S. Cæsarii Episcopi et Confessoris", "nom": "Saint Césaire, évêque et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": ["S. Josephi Calasanctii Confessoris"]},
+    "09-01": {"fete": {"latin": "S. Ægidii Eremitæ et Confessoris", "nom": "Saint Gilles, ermite et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur"}, "commemoraisons": ["Ss. Duodecim Fratrum Mártyrum"]},
+    "09-03": {"commemoraisons": [{"latin": "S. Veredemii Eremitæ et Confessoris", "nom": "Saint Vérédème, ermite et confesseur"}]},
+    "09-06": {"commemoraisons": [{"latin": "B. Bertrandi de Garrigis Confessoris", "nom": "Bienheureux Bertrand de Garrigues, confesseur"}]},
+    "09-25": {"fete": {"latin": "S. Castoris Episcopi et Confessoris", "nom": "Saint Castor, évêque et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": []},
+    "10-03": {"fete": {"latin": "S. Theresiæ a Jesu Infante Virginis", "nom": "Sainte Thérèse de l’Enfant-Jésus, vierge, patronne secondaire de la France", "classe": 2, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": []},
+    "10-12": {"fete": {"latin": "S. Firmini Episcopi et Confessoris", "nom": "Saint Firmin, évêque et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": []},
+    "10-22": {"commemoraisons": [{"latin": "Ss. Mariæ Jacobi et Mariæ Salome", "nom": "Saintes Marie Jacobé et Marie Salomé"}]},
+    "10-26": {"fete": {"latin": "In Dedicatione Ecclesiæ Cathedralis", "nom": "Dédicace de la cathédrale", "classe": 1, "couleur": "blanc", "commun": "dédicace", "duSeigneur": true}, "commemoraisons": []},
+    "12-01": {"commemoraisons": [{"latin": "S. Leontii Episcopi et Confessoris", "nom": "Saint Léonce, évêque et confesseur"}]},
+    "12-09": {"fete": {"latin": "S. Cæsariæ", "nom": "Sainte Césarie", "classe": 3, "couleur": "blanc", "commun": "sainte femme"}, "commemoraisons": []}
+  }
+}

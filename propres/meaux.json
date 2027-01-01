@@ -1,0 +1,33 @@
+{
+  "titre": "Diocèse de Meaux",
+  "source": "Officia propria Ecclesiæ Meldensis, calendrier approuvé le 3 octobre 1964",
+  "lien": "https://archive.org/details/propre-de-meaux-1965-breviaire",
+  "jours": {
+    "01-02": {"commemoraisons": [{"latin": "Ss. Aspasii et Leonii Confessorum", "nom": "Saints Aspais et Liesne, confesseurs"}]},
+    "01-03": {"fete": {"latin": "S. Genovefæ Virginis", "nom": "Sainte Geneviève, vierge", "classe": 3, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": []},
+    "01-16": {"commemoraisons": [{"latin": "S. Fursæi Abbatis", "nom": "Saint Fursy, abbé"}]},
+    "01-30": {"fete": {"latin": "S. Bathildis Reginæ Viduæ", "nom": "Sainte Bathilde, reine et veuve", "classe": 3, "couleur": "blanc", "commun": "sainte femme"}, "commemoraisons": ["S. Martinæ Virginis et Martyris"]},
+    "02-11": {"commemoraisons": [{"latin": "S. Severini Abbatis", "nom": "Saint Séverin, abbé"}]},
+    "02-13": {"fete": {"latin": "S. Gilberti Episcopi et Confessoris", "nom": "Saint Gilbert, évêque et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": []},
+    "04-26": {"commemoraisons": [{"latin": "S. Autarii Confessoris", "nom": "Saint Authaire, confesseur"}]},
+    "04-29": {"commemoraisons": [{"latin": "S. Roberti Abbatis", "nom": "Saint Robert, abbé"}]},
+    "05-30": {"fete": {"latin": "S. Joannæ de Arc Virginis", "nom": "Sainte Jeanne d’Arc, vierge, patronne secondaire de la France", "classe": 2, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": ["S. Felicis I Papæ et Martyris"]},
+    "06-30": {"commemoraisons": [{"latin": "S. Theobaldi Confessoris", "nom": "Saint Thibaut, confesseur"}]},
+    "07-07": {"commemoraisons": [{"latin": "S. Adalbergæ Virginis", "nom": "Sainte Aubierge, vierge"}]},
+    "08-24": {"commemoraisons": [{"latin": "S. Audoeni Episcopi et Confessoris", "nom": "Saint Ouen, évêque et confesseur"}]},
+    "08-30": {"fete": {"latin": "S. Fiacrii Confessoris", "nom": "Saint Fiacre, confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur"}, "commemoraisons": ["S. Rosæ a Sancta Maria Limanæ Virginis", "Ss. Felicis et Adaucti Martyrum"]},
+    "08-31": {"fete": {"latin": "Ss. Agili et Philiberti Abbatum", "nom": "Saints Agile et Philibert, abbés", "classe": 3, "couleur": "blanc", "commun": "abbé"}, "commemoraisons": ["S. Raymundi Nonnati Confessoris"]},
+    "09-02": {"fete": {"latin": "Bb. Martyrum Ecclesiæ Meldensis", "nom": "Bienheureux martyrs de l’Église de Meaux", "classe": 3, "couleur": "rouge", "commun": "plusieurs martyrs"}, "commemoraisons": ["S. Stephani Hungariæ Regis Confessoris"]},
+    "09-22": {"fete": {"latin": "Ss. Sanctini, Antonini et aliorum Pontificum Ecclesiæ Meldensis", "nom": "Saints Saintin, Antonin et les autres évêques de Meaux", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": ["S. Thomæ de Villanova Episcopi et Confessoris", "Ss. Mauritii et Sociorum Martyrum"]},
+    "10-03": {"fete": {"latin": "S. Theresiæ a Jesu Infante Virginis", "nom": "Sainte Thérèse de l’Enfant-Jésus, vierge, patronne secondaire de la France", "classe": 2, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": [{"latin": "S. Patusii Confessoris", "nom": "Saint Pathus, confesseur"}]},
+    "10-10": {"fete": {"latin": "Ss. Theodlechildis et Aguilbertæ Virginum", "nom": "Saintes Telchilde et Aguilberte, vierges", "classe": 3, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": ["S. Francisci Borgiæ Confessoris"]},
+    "10-21": {"fete": {"latin": "S. Celiniæ Virginis", "nom": "Sainte Céline, vierge", "classe": 3, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": ["S. Hilarionis Abbatis", "Ss. Ursulæ et Sociarum Virg. et Mart."]},
+    "10-29": {"fete": {"latin": "S. Faronis Episcopi et Confessoris", "nom": "Saint Faron, évêque et confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur pontife"}, "commemoraisons": []},
+    "11-03": {"fete": {"latin": "S. Maturini Confessoris", "nom": "Saint Mathurin, confesseur", "classe": 3, "couleur": "blanc", "commun": "confesseur"}, "commemoraisons": []},
+    "11-05": {"fete": {"latin": "Ss. Bertillæ et Elisabeth Rosæ Virginum", "nom": "Saintes Bertille et Élisabeth-Rose, vierges", "classe": 3, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": []},
+    "11-16": {"commemoraisons": [{"latin": "S. Edmundi Episcopi et Confessoris", "nom": "Saint Edmond, évêque et confesseur"}]},
+    "11-21": {"commemoraisons": [{"latin": "S. Columbani Abbatis", "nom": "Saint Colomban, abbé"}]},
+    "12-09": {"fete": {"latin": "S. Faræ Virginis", "nom": "Sainte Fare, vierge", "classe": 3, "couleur": "blanc", "commun": "vierge"}, "commemoraisons": []},
+    "12-26": {"fete": {"latin": "S. Stephani Protomartyris", "nom": "Saint Étienne, premier martyr, patron principal du diocèse", "classe": 1, "couleur": "rouge", "commun": "martyr"}, "commemoraisons": []}
+  }
+}
