@@ -52,25 +52,26 @@ export function genre(cle: string): "dominica" | "festum" | "feria" | "vigilia" 
 }
 
 // Gloria et Credo de la messe du jour, selon les rubriques de 1960 (n. 431 et 471), d'après le
-// genre de la Célébration. Ils suivent la messe que donne Divinum Officium.
+// genre de la Célébration.
 const CLE = {
   jeudiSaint: "Feria Quinta in Cena Domini",
   vendrediSaint: "Feria Sexta in Passione et Morte Domini",
   samediSaint: "Sabbato Sancto",
   defunts: "In Commemoratione Omnium Fidelium Defunctorum",
 };
-// Écarts à la règle des classes, tels que Divinum Officium les donne. IIe classe sans Credo : sainte Anne, saint Joachim (deux graphies).
-// IIIe classe avec Credo : saint Barnabé, apôtre ; Apparition de Lourdes ; Saint Nom de Marie.
+// Le Credo des fêtes, hors dimanche et octave (n. 475 et 476). En IIe classe : le Seigneur, la Vierge
+// Marie, les Apôtres et les Évangélistes ; pas ces saints-là, ni les patronnes secondaires de la
+// France dans les diocèses. Divinum Officium le donne aussi à saint Laurent, à Notre-Dame de Lourdes et
+// au Saint Nom de Marie, contre le n. 476.
 const IIE_CLASSE_SANS_CREDO = new Set([
   "S. Annæ Matris B.M.V.",
   "S. Joachim Confessoris, Patris B. M. V.",
   "S. Ioachim Confessoris, Patris B. M. V.",
+  "S. Laurentii Martyris",
+  "S. Joannæ de Arc Virginis",
+  "S. Theresiæ a Jesu Infante Virginis",
 ]);
-const IIIE_CLASSE_AVEC_CREDO = new Set([
-  "S. Barnabæ Apostoli",
-  "In Apparitione Beatæ Mariæ Virginis Immaculatæ",
-  "S. Nominis Beatæ Mariæ Virginis",
-]);
+const APOTRE_DE_IIIE_CLASSE = "S. Barnabæ Apostoli";
 // Dimanches sans Gloria : Avent, Septuagésime, Carême, Passion.
 const TEMPS_SANS_GLORIA = new Set(["A", "S", "C", "Q"]);
 // Féries avec Gloria : celles où l'Office dit le Te Deum, au temps de Noël et au temps pascal.
@@ -100,6 +101,6 @@ export function messe(date: string, cle: string, classe: number, codeTemps: stri
     (g === "festum" &&
       (classe === 1 ||
         (classe === 2 && !IIE_CLASSE_SANS_CREDO.has(cle)) ||
-        (classe === 3 && IIIE_CLASSE_AVEC_CREDO.has(cle))));
+        cle === APOTRE_DE_IIIE_CLASSE));
   return (gloria ? 1 : 0) + (credo ? 2 : 0);
 }
